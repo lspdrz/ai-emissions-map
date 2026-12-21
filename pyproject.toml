@@ -22,9 +22,14 @@ mcp = [
     "mcp==2.3.0",
 ]
 
+# What open_webui_plugins/codecarbon.py imports; Open WebUI installs it from the file's `requirements:`.
+plugins = [
+    "codecarbon==3.3.3",
+]
+
 [tool.uv]
-# Installed by `uv sync`, CI's included, so pyright and the tests see the MCP server's dependency.
-default-groups = ["dev", "mcp"]
+# Installed by `uv sync`, CI's included, so pyright and the tests see the MCP server's and the plugin's dependencies.
+default-groups = ["dev", "mcp", "plugins"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

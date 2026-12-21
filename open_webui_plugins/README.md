@@ -55,3 +55,22 @@ The filter uses the output tokens the provider reports. When a provider reports 
 reply's text, at about 4 characters a token, and says so in the source. That estimate leaves out reasoning a provider
 hides, so it can be well short for a reasoning model. Turn **estimate tokens from text** off to show only figures from
 the provider's count.
+
+## Carbon footprint with CodeCarbon, for a local LLM
+
+[`codecarbon.py`](codecarbon.py) is a second filter for an LLM running **on the same machine as
+Open WebUI**. [CodeCarbon](https://codecarbon.io) measures that machine's energy from the request to the reply, and the
+filter shows the grams of CO₂e on the message, with the details in a source. It calls no server and sends nothing out.
+
+It counts everything the machine does in that time, other replies included, and no embodied emissions. Do not use it
+for a hosted LLM: it would measure the machine running Open WebUI, not the one running the model.
+
+### Install
+
+Just like for the first filter (**Admin Panel > Functions**, paste or import the file), but from
+`.../open_webui_plugins/codecarbon.py`. Open WebUI installs the packages in the file's `requirements:` when
+it imports the function; CodeCarbon is large, so the first import takes a while. Then set the valves:
+
+- **country_iso_code**: where the machine is, as a three-letter code (`FRA`, `USA`). Unknown codes get the world
+  average.
+- **region**: optional, a state or province for CodeCarbon.
